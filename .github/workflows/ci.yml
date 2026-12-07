@@ -30,7 +30,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
           cache: npm
@@ -192,7 +192,7 @@ jobs:
         shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
           cache: npm
@@ -257,7 +257,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: "24", cache: npm }
       - run: npm ci && npm run build
       - name: Pack this commit (the action must install THIS code, not the last npm publish)
@@ -389,7 +389,7 @@ jobs:
       # Docker Hub rate-limits anonymous pulls per IP and hosted runners share IPs; `docker build` resolves its FROM
       # images through mirror.gcr.io (falls back to Docker Hub). First docker-touching step: it restarts dockerd.
       - uses: ./.github/actions/docker-hub-mirror
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: "24", cache: npm }
       - run: npm ci && npm run build
       - name: Agent base image — pull the digest docker/agent-image.json pins, else build
@@ -527,7 +527,7 @@ jobs:
       # Docker Hub rate-limits anonymous pulls per IP and hosted runners share IPs; `docker build` resolves its FROM
       # images through mirror.gcr.io (falls back to Docker Hub). First docker-touching step: it restarts dockerd.
       - uses: ./.github/actions/docker-hub-mirror
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: "24", cache: npm }
       - run: npm ci && npm run build
       - name: Build agent base image (per-run egress sidecar is self-managed)
@@ -572,7 +572,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
           cache: npm
@@ -619,7 +619,7 @@ jobs:
       # Pinned to the ENGINES FLOOR, deliberately behind the other jobs. Without this, the floor in
       # package.json is an unverified claim: everything green on 24 says nothing about whether the
       # package still runs where it says it does.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: "22", cache: npm }
       - run: npm ci
       # Hang evidence. A test process that hangs must leave stacks behind, not just a time-limit kill with the log
@@ -698,7 +698,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: "24", cache: npm }
       - run: npm ci
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -709,7 +709,7 @@ jobs:
         env:
           COWORK_TEST_PYTHON: python3
         run: npx vitest run test/metric-command-run.test.ts -t "Python command metrics"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: "22.12.0" }
       - name: Node's --experimental-permission branch (22.12 rejects --permission)
         run: npx vitest run test/metric-command-run.test.ts test/metric-command-interpreters.test.ts -t "Node"
